@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: snackflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: snackflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: change_this_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - snackflow_pgdata:/var/lib/postgresql/data
+volumes:
+  snackflow_pgdata:
